@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+:root {
+  --toolbar-bg: #1b1b1b;
+  --toolbar-hover: #2d2d2d;
+  --sidebar-bg: #252525;
+  --canvas-bg: #525659;
+  --accent: #1473e6;
+  --accent-hover: #0d66d0;
+  --text-primary: #e8e8e8;
+  --text-secondary: #999;
+  --border: #3a3a3a;
+  --dropdown-bg: #2b2b2b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--canvas-bg);
+  color: var(--text-primary);
+  font-family: 'Adobe Clean', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sidebar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+.pdf-page canvas {
+  display: block;
+  margin: 0 auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.text-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  opacity: 0.25;
+  line-height: 1;
+  pointer-events: all;
+}
+
+.text-layer > span {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+}
+
+.text-layer ::selection {
+  background: rgba(20, 115, 230, 0.4);
+}
+
+.annotation-highlight {
+  position: absolute;
+  background: rgba(255, 213, 0, 0.35);
+  mix-blend-mode: multiply;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.annotation-highlight:hover {
+  background: rgba(255, 213, 0, 0.55);
+}
+
+.thumbnail-item {
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.15s;
+}
+
+.thumbnail-item.active {
+  border-color: var(--accent);
+}
+
+.thumbnail-item:hover:not(.active) {
+  border-color: #555;
+}
+
+.drop-zone {
+  border: 3px dashed #555;
+  transition: all 0.2s;
+}
+
+.drop-zone.drag-over {
+  border-color: var(--accent);
+  background: rgba(20, 115, 230, 0.08);
+}
+
+.toolbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.toolbar-btn:hover {
+  background: var(--toolbar-hover);
+}
+
+.toolbar-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.toolbar-btn.active {
+  background: var(--accent);
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+  margin: 0 4px;
+}
+
+.search-panel {
+  position: absolute;
+  top: 48px;
+  right: 16px;
+  z-index: 50;
+  background: var(--dropdown-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  width: 320px;
+}
+
+.search-panel input {
+  width: 100%;
+  background: #1b1b1b;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 12px;
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.search-panel input:focus {
+  border-color: var(--accent);
+}
+
+.zoom-dropdown {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  padding: 4px 8px;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  min-width: 80px;
+}
+
+.zoom-dropdown option {
+  background: var(--dropdown-bg);
+}
+
+.page-input {
+  width: 48px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  text-align: center;
+  padding: 4px;
+  font-size: 13px;
+  outline: none;
+}
+
+.page-input:focus {
+  border-color: var(--accent);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.comment-bubble {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  z-index: 10;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+}
+
+.properties-panel {
+  position: absolute;
+  background: var(--dropdown-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  z-index: 60;
+  width: 280px;
+  max-height: 400px;
+  overflow-y: auto;
+}
